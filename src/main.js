@@ -40,7 +40,7 @@ function initCustomCursor() {
     document.addEventListener('mouseover', (e) => {
 
         // Attiva su elementi interattivi o qualsiasi tag contenente testo
-        const isTextOrInteractive = e.target.closest('a, button, input, textarea, [role="button"], #grid-toggle, h1, h2, h3, h4, h5, h6, p, span, label, strong, em, small, li, img, video, iframe, .floating-item');
+        const isTextOrInteractive = e.target.closest('a, button, input, textarea, [role="button"], h1, h2, h3, h4, h5, h6, p, span, label, strong, em, small, li, img, video, iframe, .floating-item');
         
         if (isTextOrInteractive) {
             cursor.classList.add('hovered');
@@ -183,19 +183,13 @@ function checkRestoreGallery() {
  */
 function initGridHelper() {
     const gridOverlay = document.getElementById('grid-overlay');
-    const gridToggle = document.getElementById('grid-toggle');
-
-    if (!gridOverlay || !gridToggle) return;
+    if (!gridOverlay) return;
 
     // Toggle function
     const toggleGrid = () => {
         const isActive = gridOverlay.classList.toggle('active');
-        gridToggle.classList.toggle('active', isActive);
         gridOverlay.setAttribute('aria-hidden', (!isActive).toString());
     };
-
-    // Click handler
-    gridToggle.addEventListener('click', toggleGrid);
 
     // Keyboard shortcut (Shift + G)
     window.addEventListener('keydown', (e) => {

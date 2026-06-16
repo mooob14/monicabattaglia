@@ -420,14 +420,11 @@ html, body {
     transition: filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.grid-toggle-btn {
-    transition: all 0.2s ease, filter 0.9s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
+
 
 body.contact-open .header,
 body.contact-open .main-content,
 body.contact-open .footer,
-body.contact-open .grid-toggle-btn,
 body.contact-open .floating-gallery {
     filter: blur(3px) grayscale(100%);
     pointer-events: none; /* Disabilita i clic sugli elementi sottostanti */
@@ -435,10 +432,8 @@ body.contact-open .floating-gallery {
 
 body.about-open .header,
 body.about-open .main-content,
-body.about-open .grid-toggle-btn,
 body.works-open .header,
-body.works-open .main-content,
-body.works-open .grid-toggle-btn {
+body.works-open .main-content {
     filter: blur(3px) grayscale(100%);
     pointer-events: none; /* Disabilita i clic sugli elementi sottostanti */
 }
@@ -1510,43 +1505,7 @@ body.works-open .grid-toggle-btn {
     }
 }
 
-/* Grid Toggle Button Styling (Premium Glassmorphism) */
-.grid-toggle-btn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 10000;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: var(--text-color);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transition: all 0.2s ease;
-}
 
-.grid-toggle-btn:hover {
-    background: rgba(255, 255, 255, 0.6);
-    transform: scale(1.05);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
-.grid-toggle-btn:active {
-    transform: scale(0.95);
-}
-
-.grid-toggle-btn.active {
-    background: var(--text-color);
-    color: var(--bg-color);
-    border-color: var(--text-color);
-}
 
 /* ==========================================================================
    CUSTOM CURSOR (Desktop Only)
@@ -1573,7 +1532,7 @@ body.works-open .grid-toggle-btn {
     }
 
     /* Nasconde il cursore di default del browser su tutti gli elementi interattivi */
-    html, body, a, button, input, textarea, select, [role="button"], #grid-toggle {
+    html, body, a, button, input, textarea, select, [role="button"] {
         cursor: none !important;
     }
 
